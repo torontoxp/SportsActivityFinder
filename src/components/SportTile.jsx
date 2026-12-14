@@ -1,13 +1,13 @@
 import { useNavigate } from "react-router-dom";
 import "./SportTile.css";
 
-export default function SportTile({ sport, icon, centerCount }) {
+export default function SportTile({ sport, icon, centerCount, onSelect }) {
   const navigate = useNavigate();
 
   return (
     <button
       className="sport-tile"
-      onClick={() => navigate(`/sport/${encodeURIComponent(sport)}`)}
+      onClick={() => onSelect ? onSelect(sport) : navigate(`/sport/${encodeURIComponent(sport)}`)}
       aria-label={`Browse ${sport} — available at ${centerCount} centres`}
     >
       <div className="sport-tile-glow" aria-hidden="true" />

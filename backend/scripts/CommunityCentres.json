@@ -380,6 +380,16 @@
     "website": "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/location/?id=482"
   },
   {
+    "name": "Chalkfarm Community Recreation Centre",
+    "address": "180 Chalkfarm Dr",
+    "district": "Etobicoke York",
+    "ward": "Humber River-Black Creek",
+    "phone": "416-395-7802",
+    "isFree": true,
+    "community_center_id": "C486",
+    "website": "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/location/?id=486"
+  },
+  {
     "name": "Ancaster Community Centre",
     "address": "41 Ancaster Rd",
     "district": "North York",
@@ -410,6 +420,16 @@
     "website": "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/location/?id=503"
   },
   {
+    "name": "McGregor Park Community Centre",
+    "address": "2231 Lawrence Ave. E",
+    "district": "Scarborough",
+    "ward": "Scarborough Centre",
+    "phone": "416-396-4023",
+    "isFree": false,
+    "community_center_id": "C506",
+    "website": "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/location/?id=506"
+  },
+  {
     "name": "Birchmount Community Centre",
     "address": "93 Birchmount Rd",
     "district": "Scarborough",
@@ -418,6 +438,16 @@
     "isFree": false,
     "community_center_id": "C507",
     "website": "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/location/?id=507"
+  },
+  {
+    "name": "Joseph J. Piccininni Community Recreation Centre",
+    "address": "1369 St. Clair Ave W",
+    "district": "Toronto and East York",
+    "ward": "Davenport",
+    "phone": "416-392-0036",
+    "isFree": false,
+    "community_center_id": "C509",
+    "website": "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/location/?id=509"
   },
   {
     "name": "Driftwood Community Recreation Centre",
@@ -598,6 +628,16 @@
     "isFree": false,
     "community_center_id": "C751",
     "website": "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/location/?id=751"
+  },
+  {
+    "name": "Humberwood Community Centre",
+    "address": "850 Humberwood Blvd",
+    "district": "Etobicoke York",
+    "ward": "Etobicoke North",
+    "phone": "416-394-5700",
+    "isFree": false,
+    "community_center_id": "C755",
+    "website": "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/location/?id=755"
   },
   {
     "name": "Domenico DiLuca Community Recreation Centre",

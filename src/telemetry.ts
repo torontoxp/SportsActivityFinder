@@ -1,5 +1,13 @@
 import TelemetryDeck from '@telemetrydeck/sdk';
 
+declare global {
+    interface Window {
+        goatcounter?: { count: (options: { path: string; event: boolean }) => void };
+        sa_event?: (eventName: string, metadata?: Record<string, unknown>) => void;
+        umami?: { track: (eventName: string, metadata?: Record<string, unknown>) => void };
+    }
+}
+
 const getDeviceId = () => {
     let deviceId = localStorage.getItem('td_device_id');
     if (!deviceId) {
@@ -24,8 +32,8 @@ export const trackTelemetryDeckEvent = (eventName: string) => {
 
 export const goatCounterEvent = (path: string, event: boolean = false) => {
     try {
-        if ((window as any).goatcounter && (window as any).goatcounter.count) {
-            (window as any).goatcounter.count({
+        if (window.goatcounter?.count) {
+            window.goatcounter.count({
                 path: path,
                 event: event
             });
@@ -35,20 +43,20 @@ export const goatCounterEvent = (path: string, event: boolean = false) => {
     }
 };
 
-export const simpleAnalyticsEvent = (eventName: string, metadata?: any) => {
+export const simpleAnalyticsEvent = (eventName: string, metadata?: Record<string, unknown>) => {
     try {
-        if ((window as any).sa_event) {
-            (window as any).sa_event(eventName, metadata);
+        if (window.sa_event) {
+            window.sa_event(eventName, metadata);
         }
     } catch (error) {
         console.error('SimpleAnalytics Error:', error);
     }
 };
 
-export const trackUmamiEvent = (eventName: string, metadata?: any) => {
+export const trackUmamiEvent = (eventName: string, metadata?: Record<string, unknown>) => {
     try {
-        if ((window as any).umami && (window as any).umami.track) {
-            (window as any).umami.track(eventName, metadata);
+        if (window.umami?.track) {
+            window.umami.track(eventName, metadata);
         }
     } catch (error) {
         console.error('UmamiEvent Error:', error);

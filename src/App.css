@@ -1,12 +1,11 @@
 /* ─── App Shell ──────────────────────────────────────────────────────────── */
-.app { min-height: 100vh; display: flex; flex-direction: column; }
+.app { min-height: 100vh; display: flex; flex-direction: column; font-family: var(--font); }
 
 /* ─── Footer ─────────────────────────────────────────────────────────────── */
 .footer {
   margin-top: auto;
   background: var(--primary-dark);
   color: rgba(255,255,255,0.6);
-  text-align: center;
   padding-top: 20px;
   padding-bottom: calc(20px + env(safe-area-inset-bottom));
   padding-left: max(24px, env(safe-area-inset-left));
@@ -14,31 +13,11 @@
   font-size: 0.82rem;
   letter-spacing: 0.01em;
 }
-.footer strong { color: rgba(255,255,255,0.9); }
-
-.footer-text {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
-}
-
-.footer-logo-wrap {
-  display: inline-flex;
-  align-items: center;
-  background-color: var(--white);
-  padding: 6px 8px;
-  margin-left: 10px;
-  border-radius: 6px;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.2s;
-}
-
-.footer-logo-wrap:hover {
-  transform: translateY(-1px);
-}
-
-.footer-logo {
-  height: 14px;
-  display: block;
+.footer-content { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; max-width: 1728px; margin: 0 auto; }
+.footer-content p:last-child { justify-self: end; padding-right: 56px; text-align: right; }
+.footer-content a { color: rgba(255,255,255,0.9); text-decoration: underline; text-underline-offset: 3px; }
+.footer-content a:hover { color: #fff; }
+@media (max-width: 640px) {
+  .footer-content { grid-template-columns: 1fr auto; gap: 8px 16px; }
+  .footer-content p:last-child { grid-column: 1 / -1; }
 }

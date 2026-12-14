@@ -13,14 +13,16 @@ The official City of Toronto website features individual pages for its many comm
 While you can easily view a schedule if you already know which community centre you want to visit, there is no built-in way to search in reverse. For example, if you want to play Basketball or Badminton, you cannot easily find a list of all community centres offering those sports without manually checking each centre's page one by one.
 
 **3. The Solution:**
-To solve this, we built a data pipeline that pulls schedule data weekly from the city website and essentially "transposes the matrix." By reorganizing the data to be sport-centric rather than centre-centric, we deliver a significantly improved user experience tailored for the majority of sports enthusiasts looking to play their favorite games across the city.
+The data pipeline pulls schedule data weekly from the city website. The Explore page lets visitors search sports and centres together, then compare sessions in a list and on a map.
 
 ---
 
 ## ✨ Features
 
 - **Live schedule data** — scraped weekly from the City of Toronto Parks & Recreation listings
-- **Smart filters** — narrow results by day of week, age group, cost (Free / Paid), tags, and community centre
+- **Unified search** — find sessions by sport, centre, address, district, or tag
+- **Map and list** — view matching centres on a map and open their sessions from a pin
+- **Schedule filters** — narrow results by day of week, time of day, participant age, sport, centre, and map area
 - **Responsive design** — works on desktop, tablet, and mobile
 - **Serverless backend** — AWS Lambda + API Gateway + DynamoDB, deployed with SAM
 
@@ -45,6 +47,7 @@ To solve this, we built a data pipeline that pulls schedule data weekly from the
 │                        Backend                           │
 │                                                          │
 │  API Gateway (HTTP)  ──►  Lambda (Python 3.12)           │
+│    GET /schedules             getAllSchedules           │
 │    GET /sports                getSports                  │
 │    GET /sports/{sport}/schedules   getSportSchedules     │
 │                                                          │
@@ -58,11 +61,11 @@ To solve this, we built a data pipeline that pulls schedule data weekly from the
 │  Deployed to GitHub Pages                                │
 │                                                          │
 │  Pages:                                                  │
-│    /              HomePage — sport grid + hero           │
-│    /sport/:name   SportResultsPage — filtered schedules  │
+│    /              ExplorePage — search, filters, list/map│
+│    /sport/:name   Redirect to Explore with sport selected│
 │                                                          │
 │  Components:                                             │
-│    Navbar, SportTile, FilterBar, ScheduleTable           │
+│    Navbar, ExploreMap                                    │
 └──────────────────────────────────────────────────────────┘
 ```
 
@@ -114,7 +117,8 @@ SportsActivityFinder/
 │   ├── template.yaml            # AWS SAM infrastructure definition
 │   ├── samconfig.toml           # SAM deploy configuration
 │   ├── lambdas/
-│   │   ├── getSports.py         # Lambda — list all sports
+│   │   ├── getAllSchedules.py  # Lambda — all sessions with centre details
+│   │   ├── getSports.py        # Lambda — list all sports
 │   │   └── getSportSchedules.py # Lambda — schedules for a sport
 │   └── scripts/
 │       └── seed_dynamo.py       # Seed DynamoDB tables from JSON
@@ -123,19 +127,18 @@ SportsActivityFinder/
 │   ├── App.jsx              # Root component + routing
 │   ├── main.jsx             # Entry point
 │   ├── pages/
-│   │   ├── HomePage.jsx     # Sport grid landing page
-│   │   └── SportResultsPage.jsx  # Filtered schedule results
+│   │   └── ExplorePage.jsx    # Search, filters, sessions, map
 │   ├── components/
 │   │   ├── Navbar.jsx       # Top navigation bar
-│   │   ├── SportTile.jsx    # Individual sport card
-│   │   ├── FilterBar.jsx    # Multi-filter sidebar
-│   │   └── ScheduleTable.jsx # Schedule results table
+│   │   └── ExploreMap.jsx     # Mapbox map of matching centres
 │   └── services/
 │       └── api.js           # API client (axios)
 ├── .github/workflows/
 │   └── deploy.yml           # GitHub Pages deploy workflow
 └── .env.example             # Environment variable template
 ```
+
+The Explore page uses `/schedules` when available. Until that endpoint is deployed, it loads the existing sport endpoints and combines their results in the browser. The map uses coordinates from centre data or the bundled `src/data/centreCoordinates.js` fallback. New centres need coordinates to appear on the map. Set `VITE_MAPBOX_ACCESS_TOKEN` to a public Mapbox token locally. For GitHub Pages, set the repository variable `MAPBOX_PUBLIC_TOKEN` before running the deploy workflow.
 
 ---
 

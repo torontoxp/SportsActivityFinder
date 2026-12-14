@@ -1,11 +1,15 @@
 import { useEffect } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useParams } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import ScrollToTop from "./components/ScrollToTop";
-import HomePage from "./pages/HomePage";
-import SportResultsPage from "./pages/SportResultsPage";
-import { trackTelemetryDeckEvent, goatCounterEvent, simpleAnalyticsEvent, trackPWAInstall } from "./telemetry";
+import ExplorePage from "./pages/ExplorePage";
+import { trackPWAInstall } from "./telemetry";
 import "./App.css";
+
+function LegacySportRedirect() {
+  const { sportName } = useParams();
+  return <Navigate to={`/?sport=${encodeURIComponent(sportName)}`} replace />;
+}
 
 export default function App() {
   useEffect(() => {
@@ -22,30 +26,15 @@ export default function App() {
       <div className="app">
         <Navbar />
         <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/sport/:sportName" element={<SportResultsPage />} />
+          <Route path="/" element={<ExplorePage />} />
+          <Route path="/sport/:sportName" element={<LegacySportRedirect />} />
         </Routes>
         <ScrollToTop />
         <footer className="footer">
-          <div className="footer-content" style={{ display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'center', textAlign: 'center' }}>
-            <p className="footer-text">
-              Developed by Venkat
-              {/* <span className="footer-logo-wrap">
-                <a href="https://crafesign.com" target="_blank" rel="noopener noreferrer" style={{ display: 'flex' }}
-                  onClick={() => {
-                    trackTelemetryDeckEvent('footer_crafesign_clicked');
-                    goatCounterEvent('footer_crafesign_clicked', true);
-                    simpleAnalyticsEvent('footer_crafesign_clicked');
-                  }}
-                >
-                  <img
-                    className="footer-logo"
-                    alt="Crafesign logo"
-                    src={`${import.meta.env.BASE_URL}CrafesignLogo.svg`}
-                  />
-                </a>
-              </span> */}
-            </p>
+          <div className="footer-content container">
+            <p>Developed by Venkat</p>
+            <a href="https://airtable.com/appW9vIDM9i3EVdd8/pagVNjrWLhm3otiXr/form" target="_blank" rel="noopener noreferrer">Feedback</a>
+            <p>© 2026 TorontoXP. Not affiliated with City of Toronto</p>
           </div>
         </footer>
       </div>

@@ -32,6 +32,7 @@ jobs:
         run: npm run build
         env:
           VITE_API_BASE_URL: ${{ vars.API_GATEWAY_URL }}
+          VITE_MAPBOX_ACCESS_TOKEN: ${{ vars.MAPBOX_PUBLIC_TOKEN }}
       - name: Create 404 page for SPA routing
         run: cp dist/index.html dist/404.html
       - name: Setup Pages

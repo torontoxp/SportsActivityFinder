@@ -93,6 +93,21 @@ Resources:
             Path: /sports/{sport}/schedules
             Method: GET
 
+  GetAllSchedulesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: getAllSchedules-TorontoXP
+      Role: !Sub "arn:aws:iam::${AWS::AccountId}:role/lambdaDynamoDbRole"
+      CodeUri: lambdas/
+      Handler: getAllSchedules.handler
+      Events:
+        GetAllSchedules:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /schedules
+            Method: GET
+
 # ── Outputs ───────────────────────────────────────────────────────────────────
 Outputs:
   HttpApiUrl:
