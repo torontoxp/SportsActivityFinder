@@ -61,7 +61,7 @@ function CentreActions({ row }) {
   const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;
   return (
     <div className="explore-centre-actions">
-      <a href={directionsUrl} target="_blank" rel="noopener noreferrer" aria-label={`Get directions to ${row.name} in Google Maps`}><span className="explore-action-icon explore-directions-icon" aria-hidden="true">⮣</span><span className="explore-action-text">Directions</span></a>
+      <a href={directionsUrl} target="_blank" rel="noopener noreferrer" aria-label={`Get directions to ${row.name} in Google Maps`}><span className="explore-action-icon explore-directions-icon" aria-hidden="true">➤</span><span className="explore-action-text">Directions</span></a>
       {phone && <a href={`tel:${phone}`} aria-label={`Call ${row.name} at ${row.phone}`}><span className="explore-action-icon" aria-hidden="true">📞</span><span className="explore-action-text">Call</span></a>}
     </div>
   );
