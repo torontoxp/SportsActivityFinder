@@ -61,7 +61,7 @@ function CentreActions({ row }) {
   const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;
   return (
     <div className="explore-centre-actions">
-      <a href={directionsUrl} target="_blank" rel="noopener noreferrer" aria-label={`Get directions to ${row.name} in Google Maps`}><span className="explore-action-icon explore-directions-icon" aria-hidden="true">➤</span><span className="explore-action-text">Directions</span></a>
+      <a className="explore-directions-button" href={directionsUrl} target="_blank" rel="noopener noreferrer" aria-label={`Get directions to ${row.name} in Google Maps`}><svg className="explore-directions-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 15h2v-3h3.5v2.5L17 11l-3.5-3.5V10H9q-.425 0-.712.288T8 11zm4 7q-.375 0-.737-.15t-.663-.45l-8-8q-.3-.3-.45-.663T2 12t.15-.737t.45-.663l8-8q.3-.3.663-.45T12 2t.738.15t.662.45l8 8q.3.3.45.663T22 12t-.15.738t-.45.662l-8 8q-.3.3-.663.45T12 22" /></svg><span className="explore-action-text">Directions</span></a>
       {phone && <a href={`tel:${phone}`} aria-label={`Call ${row.name} at ${row.phone}`}><span className="explore-action-icon" aria-hidden="true">📞</span><span className="explore-action-text">Call</span></a>}
     </div>
   );
