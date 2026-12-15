@@ -186,6 +186,7 @@
   .explore-mode-switch button { padding: 7px 10px; }
   .explore-list-toolbar { flex-wrap: wrap; }
   .explore-list-search { flex-basis: 100%; }
+  .explore-list-search input { font-size: 16px; }
   .explore-list-toolbar > button { flex: none; }
   .explore-program-options > span { flex-basis: 100%; }
   .explore-sports-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
