@@ -110,11 +110,9 @@
 .explore-centre-cell .explore-centre-actions { margin-top: 8px; }
 .explore-centre-actions a { display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 4px 12px; border: 1.5px solid var(--border); border-radius: var(--radius-full); background: var(--white); color: var(--text-medium); font-size: .8rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: var(--transition); }
 .explore-centre-actions a:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-xlight); box-shadow: 0 2px 8px rgba(22, 87, 136, .15); text-decoration: none; transform: translateY(-1px); }
-.explore-centre-actions a.explore-directions-button { gap: 6px; border-color: #299466; background: #299466; color: #fff; }
-.explore-centre-actions a.explore-directions-button:hover { border-color: #207853; background: #207853; color: #fff; box-shadow: 0 2px 8px rgba(41, 148, 102, .2); }
-.explore-centre-actions a.explore-directions-button:focus-visible { outline: 2px solid #18583d; outline-offset: 2px; }
+.explore-centre-actions a.explore-directions-button { gap: 6px; }
 .explore-action-icon { font-size: .9rem; }
-.explore-directions-icon { display: block; width: 18px; height: 18px; flex: none; }
+.explore-directions-icon { display: block; width: 21px; height: 21px; flex: none; color: #1c5942; }
 .explore-slots { display: flex; flex-wrap: wrap; gap: 5px; }
 .explore-slots span { display: inline-flex; align-items: center; padding: 3px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text-dark); font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: .01em; }
 .explore-slots span.is-past { border-color: #e4e8ed; background: #f3f4f6; color: #8b98a5; }
@@ -229,8 +227,8 @@
   .explore-centre-cell .explore-centre-actions { margin-top: 8px; }
   .explore-centre-actions a, .explore-centre-heading .explore-centre-actions a { min-width: 48px; min-height: 34px; padding: 4px 12px; }
   .explore-action-text { display: none; }
-  .explore-directions-button .explore-action-text { display: inline; }
   .explore-action-icon { font-size: 1rem; }
+  .explore-directions-icon { width: 24px; height: 24px; }
   .explore-centre-group { overflow: hidden; border: 1px solid #dce5eb; border-radius: 11px; background: #fff; }
   .explore-centre-heading { padding: 11px 12px; }
   .explore-centre-heading h3 { font-size: .98rem; }
