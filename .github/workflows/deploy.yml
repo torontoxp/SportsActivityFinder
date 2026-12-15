@@ -29,10 +29,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Build
-        run: npm run build
+        run: |
+          if [ -z "$VITE_MAPBOX_ACCESS_TOKEN" ]; then
+            echo "::error::MAPBOX_PUBLIC_TOKEN secret is missing"
+            exit 1
+          fi
+          npm run build
         env:
           VITE_API_BASE_URL: ${{ vars.API_GATEWAY_URL }}
-          VITE_MAPBOX_ACCESS_TOKEN: ${{ vars.MAPBOX_PUBLIC_TOKEN }}
+          VITE_MAPBOX_ACCESS_TOKEN: ${{ secrets.MAPBOX_PUBLIC_TOKEN }}
       - name: Create 404 page for SPA routing
         run: cp dist/index.html dist/404.html
       - name: Setup Pages
